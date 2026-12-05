@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>XO No ad - หน้าปก</title>
+  <style>
+    :root {
+      --bg: #120c1d;
+      --card: rgba(26, 17, 45, 0.4);
+      --text: #ffffff;
+      --muted: #f5d0fe;
+      --accent: #f472b6;
+      --accent-text: #ffffff;
+      --border: rgba(244, 114, 182, 0.28);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100dvh;
+      font-family: system-ui, -apple-system, sans-serif;
+      background-color: var(--bg);
+      background-image:
+        linear-gradient(rgba(18, 12, 29, 0.35), rgba(18, 12, 29, 0.55)),
+        url("anime.jpg");
+      background-size: cover;
+      background-position: center;
+      background-attachment: fixed;
+      color: var(--text);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 16px;
+    }
+
+    .cover-app {
+      width: 100%;
+      max-width: 440px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 26px 20px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+      backdrop-filter: blur(6px);
+    }
+
+    .badge {
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 5px 14px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid var(--border);
+      color: var(--muted);
+    }
+
+    .title {
+      margin: 2px 0 0;
+      font-size: 2.4rem;
+      font-weight: 900;
+      letter-spacing: 0.5px;
+    }
+
+    .subtitle {
+      margin: 0;
+      font-size: 0.88rem;
+      line-height: 1.5;
+      color: var(--muted);
+    }
+
+    .info-box {
+      width: 100%;
+      background: rgba(0, 0, 0, 0.26);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px;
+      font-size: 0.88rem;
+      line-height: 1.7;
+      color: var(--muted);
+    }
+
+    .info-box strong {
+      color: var(--text);
+    }
+
+    .enter-btn {
+      width: 100%;
+      padding: 14px 18px;
+      border-radius: 14px;
+      border: none;
+      background: var(--accent);
+      color: var(--accent-text);
+      font-size: 1.05rem;
+      font-weight: 800;
+      text-decoration: none;
+      display: block;
+      margin-top: 4px;
+    }
+
+
+          .manu-sound-btn {
+      position: fixed;
+      top: 16px;
+      right: 16px;
+      z-index: 20;
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      background: rgba(24, 24, 34, 0.72);
+      color: #fff;
+      font-size: 13px;
+      font-weight: 600;
+      backdrop-filter: blur(8px);
+      cursor: pointer;
+    }
+
+  </style>
+</head>
+<body>
+    <button class="manu-sound-btn" id="manuSoundBtn" type="button">🔊 เปิดเสียง</button>
+
+  <main class="cover-app">
+    <span class="badge">โครงงานพัฒนาแอปพลิเคชัน</span>
+
+    <h1 class="title">XO No ad</h1>
+    <p class="subtitle">รวมมินิเกม XO และเกมเลื่อนตัวเลขแบบไม่มีโฆษณา<br>พร้อมระบบสะสมแต้ม ปลดล็อกสกิน และสุ่มสกินพิเศษ</p>
+
+    <div class="info-box">
+      <div>ผู้จัดทำ: <strong>นายธนโชติ โพรี</strong></div>
+      <div>ระดับชั้น: <strong>ม.3/1</strong> • เลขที่: <strong>6</strong></div>
+    </div>
+
+    <a class="enter-btn" href="Game1.html">▶ เข้าสู่เกม</a>
+  </main>
+</body>
+</html>
+    <script>
+    (function () {
+      var MANU_BGM_SRC = "Music1.mp4";
+      var MANU_BGM_TIME_KEY = "xo_bgm_time_v1";
+
+      var manuBgmAudio = new Audio(MANU_BGM_SRC);
+      manuBgmAudio.loop = true;
+      manuBgmAudio.volume = 0.45;
+
+      var manuHasSeekedInitial = false;
+      var manuSoundEnabled = true;
+
+      function readManuSharedSound() {
+        try {
+          var saved = JSON.parse(localStorage.getItem("clean_xo_v9") || "null");
+          if (saved && typeof saved.sound === "boolean") {
+            return saved.sound;
+          }
+        } catch (e) {}
+        return true;
+      }
+
+      function writeManuSharedSound(enabled) {
+        try {
+          var saved = JSON.parse(localStorage.getItem("clean_xo_v9") || "{}");
+          saved.sound = Boolean(enabled);
+          localStorage.setItem("clean_xo_v9", JSON.stringify(saved));
+        } catch (e) {}
+      }
+
+      function updateManuSoundBtn() {
+        var btn = document.getElementById("manuSoundBtn");
+        if (btn) {
+          btn.textContent = manuSoundEnabled ? "🔊 เปิดเสียง" : "🔇 ปิดเสียง";
+        }
+      }
+
+      function saveManuBgmTime() {
+        try {
+          if (!isNaN(manuBgmAudio.currentTime)) {
+            localStorage.setItem(MANU_BGM_TIME_KEY, String(manuBgmAudio.currentTime));
+          }
+        } catch (e) {}
+      }
+
+      function seekManuBgmOnce() {
+        if (manuHasSeekedInitial) return;
+        manuHasSeekedInitial = true;
+        try {
+          var savedTime = parseFloat(localStorage.getItem(MANU_BGM_TIME_KEY) || "0");
+          if (!isNaN(savedTime) && savedTime > 0 && manuBgmAudio.duration && savedTime < manuBgmAudio.duration) {
+            manuBgmAudio.currentTime = savedTime;
+          }
+        } catch (e) {}
+      }
+
+      manuBgmAudio.addEventListener("loadedmetadata", seekManuBgmOnce, { once: true });
+      manuBgmAudio.addEventListener("canplay", seekManuBgmOnce, { once: true });
+
+      setInterval(function () {
+        if (!manuBgmAudio.paused) {
+          saveManuBgmTime();
+        }
+      }, 600);
+
+      function syncManuBgm(enabled) {
+        manuSoundEnabled = typeof enabled === "boolean" ? enabled : readManuSharedSound();
+        writeManuSharedSound(manuSoundEnabled);
+        updateManuSoundBtn();
+        manuBgmAudio.muted = !manuSoundEnabled;
+
+        if (manuSoundEnabled) {
+          manuBgmAudio.play().catch(function () {});
+        } else {
+          if (!manuBgmAudio.paused) {
+            saveManuBgmTime();
+            manuBgmAudio.pause();
+          }
+        }
+      }
+
+      function tryStartManuBgm() {
+        if (readManuSharedSound() && manuBgmAudio.paused) {
+          syncManuBgm(true);
+        }
+      }
+
+      var soundBtn = document.getElementById("manuSoundBtn");
+      if (soundBtn) {
+        soundBtn.addEventListener("click", function (e) {
+          e.stopPropagation();
+          syncManuBgm(!manuSoundEnabled);
+        });
+      }
+
+      manuBgmAudio.addEventListener("canplay", tryStartManuBgm);
+      document.addEventListener("pointerdown", tryStartManuBgm);
+      document.addEventListener("keydown", tryStartManuBgm);
+
+      var enterLink = document.querySelector(".enter-btn");
+      if (enterLink) {
+        enterLink.addEventListener("click", saveManuBgmTime);
+      }
+
+      manuSoundEnabled = readManuSharedSound();
+      updateManuSoundBtn();
+      syncManuBgm(manuSoundEnabled);
+    })();
+  </script>
