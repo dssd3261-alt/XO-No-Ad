@@ -1106,20 +1106,19 @@ document.addEventListener("keydown", tryStartGame1Bgm);
       }
 
       function checkSpecialUnlocks() {
-        var msgs = [];
-        var totalFive = getTotalFiveWins();
-        for (var i = 0; i < SKINS.length; i++) {
-          var s = SKINS[i];
-          if (s.type === "hard" && diff === "hard" && s.req === state.hardWins) {
-            state.skin = s.id;
-            msgs.push("ปลดสกิน " + s.name);
-          } else if (s.type === "five" && size === 5 && s.req === totalFive) {
-            state.skin = s.id;
-            msgs.push("ปลดสกินสุดพิเศษ " + s.name);
-          }
-        }
-        return msgs.length > 0 ? " • " + msgs.join(" และ ") + "!" : "";
-      }
+  var msgs = [];
+  var totalFive = getTotalFiveWins();
+  for (var i = 0; i < SKINS.length; i++) {
+    var s = SKINS[i];
+    if (s.type === "hard" && diff === "hard" && s.req === state.hardWins) {
+      msgs.push("ปลดสกิน " + s.name);
+    } else if (s.type === "five" && size === 5 && s.req === totalFive) {
+      msgs.push("ปลดสกินสุดพิเศษ " + s.name);
+    }
+  }
+  return msgs.length > 0 ? " • " + msgs.join(" และ ") + "!" : "";
+}
+
 
       function endRound(res) {
         clearAITimer();
