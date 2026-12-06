@@ -691,9 +691,21 @@ syncGame2Bgm(readG2SharedSound());
       document.getElementById("shuffleBtn").onclick = shuffleBoard;
 
       document.getElementById("soundBtn").onclick = function () {
-        sound = !sound;
-        updateStatsUI();
-      };
+  sound = !sound;
+  if (typeof syncGame2Bgm === "function") {
+    syncGame2Bgm(sound);
+  }
+  if (typeof g2BgmAudio !== "undefined" && g2BgmAudio) {
+    g2BgmAudio.muted = !sound;
+    if (!sound) {
+      g2BgmAudio.pause();
+    } else {
+      g2BgmAudio.play().catch(function () {});
+    }
+  }
+  updateStatsUI();
+  this.blur();
+};
 
       window.addEventListener("storage", function () {
         applySharedSkin();
